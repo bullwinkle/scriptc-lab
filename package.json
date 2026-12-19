@@ -1,0 +1,21 @@
+{
+  "name": "scriptc-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "mkdir -p dist && scriptc build summary.ts -o dist/summary && scriptc build logs.ts -o dist/logs && scriptc build server.ts -o dist/server",
+    "coverage": "scriptc coverage summary.ts",
+    "test": "npm run build && sh check.sh && node verify.mjs",
+    "bench": "npm run build && node bench.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "scriptc": "0.6.0"
+  },
+  "dependencies": {
+    "pretty-ms": "9.2.0"
+  }
+}
